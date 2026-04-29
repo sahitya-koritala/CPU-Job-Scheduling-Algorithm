@@ -40,28 +40,56 @@ void parse_algorithms(string algorithm_chunk)
     }
 }
 
+// void parse_processes()
+// {
+//     string process_chunk, process_name;
+//     int process_arrival_time, process_service_time;
+//     for(int i=0; i<process_count; i++)
+//     {
+//         cin >> process_chunk;
+
+//         stringstream stream(process_chunk);
+//         string temp_str;
+//         getline(stream, temp_str, ',');
+//         process_name = temp_str;
+//         getline(stream, temp_str, ',');
+//         process_arrival_time = stoi(temp_str);
+//         getline(stream, temp_str, ',');
+//         process_service_time = stoi(temp_str);
+
+//         processes.push_back( make_tuple(process_name, process_arrival_time, process_service_time) );
+//         processToIndex[process_name] = i;
+//     }
+// }
+
 void parse_processes()
 {
     string process_chunk, process_name;
     int process_arrival_time, process_service_time;
-    for(int i=0; i<process_count; i++)
+
+    cout << "\nEnter processes in format Name,Arrival,Service\n";
+
+    for (int i = 0; i < process_count; i++)
     {
+        cout << "Process " << i + 1 << ": ";
         cin >> process_chunk;
 
         stringstream stream(process_chunk);
         string temp_str;
+
         getline(stream, temp_str, ',');
         process_name = temp_str;
+
         getline(stream, temp_str, ',');
         process_arrival_time = stoi(temp_str);
+
         getline(stream, temp_str, ',');
         process_service_time = stoi(temp_str);
 
-        processes.push_back( make_tuple(process_name, process_arrival_time, process_service_time) );
+        processes.push_back(make_tuple(process_name, process_arrival_time, process_service_time));
         processToIndex[process_name] = i;
     }
 }
-
 void parse()
 {
     string algorithm_chunk;
